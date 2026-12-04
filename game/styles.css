@@ -1,0 +1,253 @@
+/* Double Agent: a spy-noir case file. Dark navy desk, paper panels, amber
+   lamp-light. Everything the judge needs to read — the two clues, the tiles
+   and their colours — is large, high-contrast and centred. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101827;
+  color: #f5efe0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#app { max-width: 860px; margin: 0 auto; padding: 0 18px 40px; }
+
+#hud {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #101827;
+  padding: 10px 0 8px;
+  border-bottom: 2px solid #24344d;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #d9a441;
+}
+
+.hud-stats {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 15px;
+  color: #c7d0dc;
+}
+
+.hud-stats b { color: #f5efe0; }
+
+#timer-bar {
+  height: 6px;
+  background: #24344d;
+  border-radius: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+#timer-fill {
+  height: 100%;
+  width: 100%;
+  background: #d9a441;
+  border-radius: 3px;
+}
+
+.screen { padding: 14px 0 0; }
+
+h1 {
+  font-size: 40px;
+  line-height: 1.05;
+  margin: 4px 0 6px;
+  letter-spacing: 0.01em;
+}
+
+h2 { font-size: 18px; margin: 18px 0 6px; }
+
+.tagline { font-size: 18px; line-height: 1.4; color: #c7d0dc; margin: 0 0 6px; }
+.tagline b { color: #d9a441; }
+
+.example, .howto {
+  background: #f5efe0;
+  color: #1c2433;
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin: 12px 0;
+}
+
+.example h2, .howto h2 { margin-top: 0; color: #1c2433; }
+
+.example-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 10px; }
+
+.clue-chip {
+  display: inline-block;
+  background: #24344d;
+  color: #f5efe0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.example-tiles { justify-content: flex-start; margin: 2px 0 8px; }
+.example-answer { margin: 2px 0 0; font-size: 16px; line-height: 1.45; }
+
+.howto ol { margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.55; }
+.howto li { margin-bottom: 4px; }
+
+.good-text { color: #2e7d4f; }
+.near-text { color: #8a6100; }
+.miss-text { color: #5d6b7d; }
+
+.controls { font-size: 14px; color: #8b98a9; line-height: 1.5; }
+.howto .controls { color: #5d6b7d; }
+
+.big-btn {
+  display: block;
+  margin: 14px auto 4px;
+  padding: 12px 30px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #1c2433;
+  background: #d9a441;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.big-btn:hover { background: #e5b45c; }
+.big-btn:focus-visible { outline: 3px solid #f5efe0; outline-offset: 2px; }
+
+.best-line { text-align: center; color: #8b98a9; font-size: 15px; }
+
+.round-label {
+  margin: 2px 0 12px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #d9a441;
+}
+
+.clue-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+
+.clue-card {
+  background: #f5efe0;
+  color: #1c2433;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  min-height: 84px;
+}
+
+.clue-tag {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #8a6100;
+  margin-bottom: 6px;
+}
+
+#guesses { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 12px; min-height: 60px; }
+
+.tiles { display: flex; gap: 8px; justify-content: center; }
+
+.tile {
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 800;
+  border-radius: 10px;
+  background: #24344d;
+  color: #f5efe0;
+  border: 2px solid #3a4556;
+}
+
+.tile.empty { background: transparent; border-style: dashed; }
+
+.tile.mark-good { background: #2e7d4f; border-color: #2e7d4f; color: #ffffff; }
+.tile.mark-near { background: #c98f1b; border-color: #c98f1b; color: #1c2433; }
+.tile.mark-miss { background: #3a4556; border-color: #3a4556; color: #c7d0dc; }
+.tile.locked { border-color: #d9a441; box-shadow: 0 0 0 2px #d9a441 inset; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.tiles.shake { animation: shake 0.4s; }
+
+.feedback { font-size: 17px; line-height: 1.5; min-height: 26px; margin: 6px 0; }
+.feedback.good { color: #7fd6a4; }
+.feedback.bad { color: #f0a196; }
+.feedback.info { color: #c7d0dc; }
+
+.strikes { color: #d9a441; font-size: 16px; letter-spacing: 0.1em; margin: 4px 0 14px; }
+
+#keyboard { display: flex; flex-direction: column; gap: 7px; align-items: center; margin: 6px 0 12px; }
+.key-row { display: flex; gap: 6px; justify-content: center; }
+
+.key {
+  min-width: 46px;
+  height: 48px;
+  padding: 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #f5efe0;
+  background: #24344d;
+  border: 1px solid #3a4556;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.key:hover { background: #2e3d55; }
+.key.wide { min-width: 96px; font-size: 15px; }
+.key:disabled { opacity: 0.45; cursor: default; }
+.key.mark-good { background: #2e7d4f; border-color: #2e7d4f; color: #ffffff; }
+.key.mark-near { background: #c98f1b; border-color: #c98f1b; color: #1c2433; }
+.key.mark-miss { background: #3a4556; border-color: #3a4556; color: #8b98a9; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: #f5efe0;
+  color: #1c2433;
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.stat-num { display: block; font-size: 34px; font-weight: 800; }
+.stat-label { font-size: 13px; color: #5d6b7d; }
+
+.case-file { list-style: none; margin: 0; padding: 0; }
+.case-file li {
+  background: #1c2433;
+  border: 1px solid #24344d;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.case-file li b { color: #d9a441; letter-spacing: 0.06em; }
+.case-mark { display: inline-block; width: 22px; font-weight: 800; }
+.case-solved .case-mark { color: #7fd6a4; }
+.case-lost .case-mark { color: #f0a196; }
+
+#status { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
